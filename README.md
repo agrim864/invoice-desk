@@ -48,4 +48,4 @@ Use a fresh ledger for this sequence. The overrun and duplicate rely on the earl
 - An unreadable or password-protected document, missing OCR, incomplete fields, conflicting data, or OCR-derived fields go to manual review. A review decision includes the next action for the AP operator.
 - The prototype reads common labeled invoice layouts in English, checks header totals rather than individual line items, and uses a sample CSV purchase order register. Approval records an internal commitment and leaves payment with the finance team.
 
-The demo is a five-minute recording of the app using fictional invoices, with synthetic narration and burned-in English subtitles. The separate SRT contains the same subtitles.
+The demo is a silent five-minute recording of the app using fictional invoices, with burned-in English subtitles. The separate SRT contains the same subtitles.

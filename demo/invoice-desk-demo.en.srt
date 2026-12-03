@@ -1,0 +1,233 @@
+1
+00:00:00,700 --> 00:00:04,348
+This is Invoice Desk, a review tool for accounts
+payable.
+
+2
+00:00:05,000 --> 00:00:09,488
+It takes a vendor invoice PDF and returns a
+decision with the evidence behind it.
+
+3
+00:00:11,300 --> 00:00:16,888
+The desk starts with a fresh ledger. The sample
+invoices are examples you can run yourself.
+
+4
+00:00:17,800 --> 00:00:22,378
+I’ll start by uploading the original Harbor
+Office Supply PDF from my machine.
+
+5
+00:00:24,000 --> 00:00:27,268
+The selected file goes through the same workflow
+as a sample.
+
+6
+00:00:29,000 --> 00:00:31,518
+Watch the live panel as I run the checks.
+
+7
+00:00:33,800 --> 00:00:38,938
+The service stores the source document, then
+reads the actual text inside the PDF.
+
+8
+00:00:40,200 --> 00:00:45,568
+It checks the required fields, verifies the
+arithmetic, and looks up the purchase order.
+
+9
+00:00:46,700 --> 00:00:52,328
+The invoice is approved. Six hundred forty-eight
+dollars uses the full available balance.
+
+10
+00:00:53,000 --> 00:00:57,168
+The match checks the vendor and currency as well
+as the purchase order reference.
+
+11
+00:00:59,400 --> 00:01:03,788
+The individual checks show the evidence a
+reviewer can use to verify the outcome.
+
+12
+00:01:05,700 --> 00:01:10,858
+The downloadable report includes those checks,
+the decision, and the suggested next step.
+
+13
+00:01:12,000 --> 00:01:15,208
+The purchase order register shows the effect of
+the approval.
+
+14
+00:01:18,000 --> 00:01:23,018
+Harbor is fully committed. Fieldline still has
+thirteen hundred dollars available.
+
+15
+00:01:24,300 --> 00:01:29,158
+Next, the Fieldline vendor bills in two
+installments against the same purchase order.
+
+16
+00:01:30,400 --> 00:01:34,058
+I'll run the first invoice, for seven hundred
+eighty dollars.
+
+17
+00:01:36,400 --> 00:01:40,168
+The invoice can use part of the order as long as
+enough funds remain.
+
+18
+00:01:42,500 --> 00:01:47,168
+The approval records the commitment and leaves a
+balance of five hundred twenty dollars.
+
+19
+00:01:49,000 --> 00:01:53,788
+The decision shows the leftover amount so
+accounts payable can reconcile the next bill.
+
+20
+00:01:55,500 --> 00:02:01,048
+Now I’ll select Fieldline’s second invoice. This
+one asks for six hundred dollars.
+
+21
+00:02:02,500 --> 00:02:05,518
+The invoice fields and the arithmetic still
+pass.
+
+22
+00:02:08,000 --> 00:02:11,548
+The balance check uses what is available after
+the first approval.
+
+23
+00:02:14,300 --> 00:02:18,558
+This time, the invoice exceeds the available
+balance by eighty dollars.
+
+24
+00:02:20,500 --> 00:02:25,728
+The charge goes to review. The ledger still has
+five hundred twenty dollars available.
+
+25
+00:02:27,200 --> 00:02:31,968
+That gives procurement an exact figure to
+confirm before AP takes another action.
+
+26
+00:02:33,300 --> 00:02:37,128
+Next, I’ll retry Harbor’s invoice under a
+different filename.
+
+27
+00:02:39,400 --> 00:02:43,328
+The duplicate check uses the vendor and the
+invoice number as the identity.
+
+28
+00:02:45,700 --> 00:02:49,298
+The result points to an earlier approval with
+that same identity.
+
+29
+00:02:52,000 --> 00:02:56,478
+The review checks show the earlier run ID so the
+operator can trace the decision.
+
+30
+00:02:58,600 --> 00:03:02,848
+The ledger keeps the original commitment and
+records the repeat attempt separately.
+
+31
+00:03:05,100 --> 00:03:10,848
+The next input is an image-only scan. The PDF
+page contains a picture of the invoice.
+
+32
+00:03:11,600 --> 00:03:15,658
+Local optical character recognition reads the
+text from the page image.
+
+33
+00:03:18,300 --> 00:03:22,398
+The extracted numbers can pass the same math and
+purchase order checks.
+
+34
+00:03:24,800 --> 00:03:30,268
+The policy sends OCR results to review so a
+person can compare critical fields with the scan.
+
+35
+00:03:31,800 --> 00:03:35,688
+That protects against a plausible-looking number
+that was read incorrectly.
+
+36
+00:03:38,000 --> 00:03:42,958
+For the final run, I’ll select a Northstar
+invoice with no purchase order reference.
+
+37
+00:03:44,500 --> 00:03:48,158
+The known vendor gives the workflow two
+candidate purchase orders.
+
+38
+00:03:50,700 --> 00:03:55,398
+One order has the same total as the invoice, but
+the amount alone is weak evidence.
+
+39
+00:03:57,400 --> 00:04:01,998
+The decision asks for a confirmed reference
+before an invoice can use either balance.
+
+40
+00:04:04,000 --> 00:04:10,548
+In Run History, every decision is available to reopen.
+That includes approvals and cases needing review.
+
+41
+00:04:11,000 --> 00:04:15,148
+An operator can open the original Harbor run and
+inspect the evidence again.
+
+42
+00:04:17,400 --> 00:04:21,838
+Each run keeps a source PDF and a structured
+JSON decision report.
+
+43
+00:04:23,400 --> 00:04:27,778
+The purchase order view shows that only the two
+approved invoices committed spend.
+
+44
+00:04:30,000 --> 00:04:35,518
+The balance check and approval happen together,
+which protects the ledger during simultaneous runs.
+
+45
+00:04:37,300 --> 00:04:42,518
+The demo uses sample purchase orders, local
+storage, and explicit rules for approval.
+
+46
+00:04:44,000 --> 00:04:49,228
+The output is ready for the accounts payable
+queue. Payment stays with the finance team.
+
+47
+00:04:51,000 --> 00:04:55,948
+The operator can see what happened, why it
+happened, and exactly what to do next.

@@ -1,0 +1,14 @@
+{
+  "name": "invoice-desk",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node site/build.mjs"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "pdfjs-dist": "6.5.438",
+    "pyodide": "314.0.8",
+    "tesseract.js": "7.0.0"
+  }
+}

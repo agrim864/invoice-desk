@@ -1,0 +1,38 @@
+[
+  {
+    "id": "clean",
+    "title": "Exact match",
+    "description": "A complete invoice against an unused PO.",
+    "filename": "Harbor-AV-1042.pdf"
+  },
+  {
+    "id": "split",
+    "title": "Partial billing",
+    "description": "Uses $780 of a $1,300 PO.",
+    "filename": "Fieldline-FS-2201.pdf"
+  },
+  {
+    "id": "overrun",
+    "title": "Balance overrun",
+    "description": "Run after Partial billing to test the remaining balance.",
+    "filename": "Fieldline-FS-2202.pdf"
+  },
+  {
+    "id": "duplicate",
+    "title": "Duplicate invoice",
+    "description": "Resubmits the exact-match invoice under another filename.",
+    "filename": "Harbor-copy-AV-1042.pdf"
+  },
+  {
+    "id": "scan",
+    "title": "Scanned invoice",
+    "description": "An image-only PDF that requires OCR and review.",
+    "filename": "Westbridge-WB-6007-scan.pdf"
+  },
+  {
+    "id": "ambiguous",
+    "title": "Missing PO",
+    "description": "The vendor has two POs and the invoice cites neither.",
+    "filename": "Northstar-NS-7304.pdf"
+  }
+]

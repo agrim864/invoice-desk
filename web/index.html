@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152536">
+  <title>Invoice Desk</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sprite" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6 3.5h9l3 3v14H6zM14.5 3.5V7H18M9 11h6M9 14h2m2 2 1.5 1.5 3-3"/><path d="M3 7v14.5"/></symbol>
+      <symbol id="i-desk" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M4 9h16M12 9v10"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+      <symbol id="i-orders" viewBox="0 0 24 24"><path d="M5.5 3.5h13v17l-2-1.5-2 1.5-2.5-1.5-2.5 1.5-2-1.5-2 1.5zM9 8h6m-6 4h6"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M5 14v5h14v-5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5V8h4M9 12h6m-6 4h4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 7v6m0 4h.01"/><circle cx="12" cy="12" r="9"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 9a7.5 7.5 0 1 0 0 6m-4-6h4V5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5c0 5-2.6 7.5-7 10-4.4-2.5-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    </svg>
+  </div>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span><strong>Invoice Desk</strong><small>Accounts payable</small></span>
+      </div>
+      <nav>
+        <button type="button" class="nav-item" data-view="desk" data-testid="nav-desk" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-desk"></use></svg>Review desk</button>
+        <button type="button" class="nav-item" data-view="history" data-testid="nav-history"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg>Run history</button>
+        <button type="button" class="nav-item" data-view="purchase-orders" data-testid="nav-purchase-orders"><svg class="icon" aria-hidden="true"><use href="#i-orders"></use></svg>Purchase orders</button>
+      </nav>
+      <div class="sidebar-foot"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span id="workspace-label">Local workspace</span></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div class="topbar"><span>Accounts payable</span><span class="breadcrumb-slash">/</span><span id="breadcrumb">Review desk</span></div>
+      <div class="page">
+        <section id="view-desk" aria-labelledby="desk-title">
+          <header class="page-header">
+            <div><h1 id="desk-title">Review desk</h1><p>Check an invoice against its purchase order and see what needs attention.</p></div>
+            <a id="demo-link" class="button secondary" href="./demo/" hidden>Watch demo</a>
+          </header>
+          <div id="app-error" class="error-banner" role="alert" hidden></div>
+          <div class="desk-grid">
+            <section class="panel intake" aria-labelledby="intake-title">
+              <div class="panel-heading"><h2 id="intake-title">Invoice input</h2><span class="format-tag">PDF</span></div>
+              <div class="intake-content">
+                <div id="drop-area" class="drop-area">
+                  <label class="drop-target" for="file-input">
+                    <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>
+                    <span><strong>Choose a PDF</strong><small>or drop it here</small></span>
+                  </label>
+                  <input type="file" id="file-input" data-testid="file-input" accept=".pdf,application/pdf" aria-label="Choose a PDF invoice">
+                </div>
+                <p id="selected-empty" class="empty-selection">No invoice selected</p>
+                <div id="selected-file" class="selected-file" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                  <span id="selected-name" data-testid="selected-name"></span>
+                  <button type="button" id="clear-input" class="icon-button" aria-label="Remove selected invoice"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+                </div>
+                <button type="button" id="run-checks" class="button primary" data-testid="run-checks" disabled><span>Run checks</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+              </div>
+              <div class="sample-section">
+                <h3>Sample invoices</h3>
+                <div id="samples" class="sample-list" aria-label="Sample invoices"><p class="muted">Loading invoices…</p></div>
+                <p id="sample-description" class="sample-description" aria-live="polite" hidden></p>
+              </div>
+            </section>
+            <section class="panel run-panel" aria-labelledby="run-title">
+              <div class="panel-heading run-heading">
+                <div><h2 id="run-title">Live run</h2><p id="run-meta" hidden></p></div>
+                <span id="run-status" class="status idle" data-testid="run-status" data-status="idle" role="status">Awaiting invoice</span>
+              </div>
+              <div class="run-grid">
+                <div class="stage-panel">
+                  <h3>Workflow</h3>
+                  <ol id="stages" class="stages"></ol>
+                </div>
+                <div id="result" class="result"></div>
+              </div>
+              <div id="evidence" class="evidence" hidden></div>
+            </section>
+          </div>
+        </section>
+        <section id="view-history" aria-labelledby="history-title" hidden>
+          <header class="page-header">
+            <div><h1 id="history-title">Run history</h1><p>Review previous invoice submissions and their decisions.</p></div>
+            <button type="button" id="refresh-history" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Refresh</button>
+          </header>
+          <div id="history-summary" class="history-summary" aria-label="Run totals"></div>
+          <section class="panel records" aria-labelledby="history-records-title">
+            <div class="panel-heading records-heading">
+              <h2 id="history-records-title">Invoice runs</h2>
+              <label class="filter">Status <select id="history-filter" data-testid="history-filter"><option value="">All statuses</option><option value="approved">Approved</option><option value="review">Needs review</option><option value="duplicate">Duplicate</option><option value="running">Running</option><option value="error">System error</option></select></label>
+            </div>
+            <div id="history-records" data-testid="history-records"></div>
+          </section>
+        </section>
+        <section id="view-purchase-orders" aria-labelledby="orders-title" hidden>
+          <header class="page-header">
+            <div><h1 id="orders-title">Purchase orders</h1><p>See how much has been approved against each order and what remains.</p></div>
+            <button type="button" id="refresh-orders" class="button secondary"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>Refresh</button>
+          </header>
+          <section class="panel records" aria-labelledby="orders-records-title">
+            <div class="panel-heading"><h2 id="orders-records-title">Order ledger</h2></div>
+            <div id="order-records" data-testid="order-records"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
